@@ -1152,6 +1152,42 @@ h2.title{
 .caution-item .case-note .case-note-title{font-size:.9rem;color:#1E242B}
 .caution-item .case-note .case-note-cap{font-size:.7rem;color:#6B7280}
 .caution-item .case-after{font-size:.83rem;line-height:1.68;color:#374151}
+
+/* ── 메뉴별 독립 페이지 · 처음 하단 바로가기 카드 ── */
+.page-shortcuts{padding:4px 0 68px;background:var(--bg)}
+.page-shortcuts .container{padding-top:28px;border-top:1px solid var(--line)}
+.shortcuts-head{max-width:720px;margin-bottom:22px}
+.shortcuts-kicker{margin:0 0 6px;font-size:.68rem;font-weight:700;letter-spacing:.16em;color:var(--gold-ink)}
+.shortcuts-title{
+  font-family:"Hahmlet","Nanum Myeongjo",Georgia,serif;
+  font-weight:600;font-size:clamp(1.32rem,3.4vw,1.78rem);line-height:1.36;letter-spacing:-.02em;
+  margin:0;color:var(--ink);
+}
+.shortcut-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.shortcut-card{
+  position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:120px;
+  padding:18px 18px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);
+  color:var(--ink);text-decoration:none;box-shadow:var(--shadow-sm);
+  transition:transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.shortcut-card:hover{border-color:rgba(201,164,92,.62);transform:translateY(-2px);box-shadow:var(--shadow)}
+.shortcut-card .sc-num{font-family:"Hahmlet","Nanum Myeongjo",Georgia,serif;font-size:.92rem;font-weight:600;line-height:1;color:var(--gold);letter-spacing:.02em}
+.shortcut-card strong{font-size:1.02rem;font-weight:800;line-height:1.42;letter-spacing:-.015em;color:var(--ink)}
+.shortcut-card .sc-desc{font-size:.8rem;line-height:1.58;color:var(--muted)}
+.shortcut-card .sc-arrow{margin-top:auto;padding-top:8px;font-style:normal;font-size:.84rem;font-weight:700;color:var(--gold-ink)}
+@media (min-width:600px){
+  .shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media (min-width:1000px){
+  .shortcut-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .shortcut-card{min-height:142px;padding:16px 14px 14px}
+  .shortcut-card strong{font-size:.95rem}
+  .shortcut-card .sc-desc{font-size:.77rem}
+}
+@media (prefers-color-scheme:dark){
+  .shortcut-card:hover{border-color:rgba(230,204,146,.55)}
+}
+@media (prefers-reduced-motion:reduce){ .shortcut-card{transition:none} }
 </style>
 </head>
 <body>
@@ -1196,8 +1232,8 @@ h2.title{
 <!-- ══════════ Hero ══════════ -->
 <section class="hero" id="home" aria-labelledby="hero-title">
   <div class="hero-bg" aria-hidden="true">
-    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" width="1280" height="720">
-      <source src="hero-bg.mp4" type="video/mp4">
+    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="auto" poster="hero-poster.jpg?v=2" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback width="1280" height="720">
+      <source src="hero-bg.mp4?v=2" type="video/mp4">
     </video>
   </div>
 
@@ -1286,7 +1322,7 @@ h2.title{
 </section>
 
 <!-- ══════════ Pledge strip ══════════ -->
-<div class="pledge-strip" aria-label="편안한 꿈 장례의 기본 약속">
+<div class="pledge-strip home-extra" aria-label="편안한 꿈 장례의 기본 약속">
   <div class="container" style="padding:0">
     <div class="pledge-list">
       <div class="pledge"><strong>24시간 연중무휴</strong><span>밤 12시, 새벽 4시도 괜찮습니다</span></div>
@@ -1298,7 +1334,7 @@ h2.title{
 </div>
 
 <!-- ══════════ 01 · 세 가지 약속 ══════════ -->
-<section class="section" id="promises" aria-labelledby="promises-title">
+<section class="section home-extra" id="promises" aria-labelledby="promises-title">
   <div class="container split">
     <div class="split-left reveal">
       <p class="folio"><b>01</b>약속</p>
@@ -1334,8 +1370,25 @@ h2.title{
   </div>
 </section>
 
+<!-- ══════════ 처음 · 다른 메뉴 바로가기 카드 ══════════ -->
+<section class="page-shortcuts home-extra" id="shortcuts" aria-labelledby="shortcuts-title">
+  <div class="container">
+    <div class="shortcuts-head">
+      <p class="shortcuts-kicker">다음에 볼 메뉴</p>
+      <h2 class="shortcuts-title" id="shortcuts-title">궁금한 항목만 골라 보세요</h2>
+    </div>
+    <nav class="shortcut-grid" aria-label="다른 메뉴 바로가기">
+      <a class="shortcut-card" href="#cost"><span class="sc-num">02</span><strong>상품·비용</strong><span class="sc-desc">예상 진행비와 포함 항목을 먼저 확인</span><i class="sc-arrow" aria-hidden="true">→</i></a>
+      <a class="shortcut-card" href="#general"><span class="sc-num">03</span><strong>2·3일장례</strong><span class="sc-desc">조문을 모시는 3일장, 가족 중심의 2일장</span><i class="sc-arrow" aria-hidden="true">→</i></a>
+      <a class="shortcut-card" href="#basic"><span class="sc-num">04</span><strong>무빈소·기초수급자·해양장</strong><span class="sc-desc">빈소 없이, 장제급여, 마지막은 바다로</span><i class="sc-arrow" aria-hidden="true">→</i></a>
+      <a class="shortcut-card" href="#faq"><span class="sc-num">05</span><strong>장례상식 및 질문</strong><span class="sc-desc">임종 후 절차·서류와 자주 묻는 질문</span><i class="sc-arrow" aria-hidden="true">→</i></a>
+      <a class="shortcut-card" href="#steps"><span class="sc-num">06</span><strong>고객후기</strong><span class="sc-desc">직접 모신 현장 기록과 감사 인사</span><i class="sc-arrow" aria-hidden="true">→</i></a>
+    </nav>
+  </div>
+</section>
+
 <!-- ══════════ 02 · 진행비 ══════════ -->
-<section class="section surface" id="cost" aria-labelledby="cost-title">
+<section class="section surface" id="cost" aria-labelledby="cost-title" hidden>
   <div class="container">
     <div class="section-head reveal">
       <p class="folio"><b>02</b>상품·비용</p>
@@ -1509,7 +1562,7 @@ h2.title{
   </div>
 </section>
 <!-- ══════════ 03 · 2·3일장 ══════════ -->
-<section class="section alt" id="general" aria-labelledby="general-title">
+<section class="section alt" id="general" aria-labelledby="general-title" hidden>
   <div class="container">
     <div class="section-head reveal">
       <p class="folio"><b>03</b>2·3일장례</p>
@@ -1579,7 +1632,7 @@ h2.title{
 </section>
 
 <!-- ══════════ 04 · 무빈소 · 기초수급자 · 해양장 ══════════ -->
-<section class="section" id="basic" aria-labelledby="basic-title">
+<section class="section" id="basic" aria-labelledby="basic-title" hidden>
   <div class="container">
     <div class="section-head reveal">
       <p class="folio"><b>04</b>무빈소 · 기초수급자 · 해양장</p>
@@ -1692,7 +1745,7 @@ h2.title{
 </section>
 
 <!-- ══════════ 05 · 장례상식 및 질문 ══════════ -->
-<section class="section surface" id="faq" aria-labelledby="faq-title">
+<section class="section surface" id="faq" aria-labelledby="faq-title" hidden>
   <div class="container">
     <div class="section-head reveal">
       <p class="folio"><b>05</b>장례상식 및 질문</p>
@@ -1892,7 +1945,7 @@ h2.title{
 </section>
 
 <!-- ══════════ 06 · 고객후기 ══════════ -->
-<section class="section alt" id="steps" aria-labelledby="steps-title">
+<section class="section alt" id="steps" aria-labelledby="steps-title" hidden>
   <div class="container">
     <div class="section-head reveal">
       <p class="folio"><b>06</b>고객후기</p>
@@ -2858,20 +2911,29 @@ h2.title{
 
   /* ── 스크롤 등장 ── */
   var reveals = $$('.reveal');
+  var revealObserver = null;
   if (!('IntersectionObserver' in window)) {
     reveals.forEach(function(el){ el.classList.add('in'); });
   } else {
-    var io = new IntersectionObserver(function(entries){
+    revealObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting) {
           var el = entry.target;
           el.classList.add('in');
-          io.unobserve(el);
+          revealObserver.unobserve(el);
           window.setTimeout(function(){ el.classList.remove('reveal', 'in'); }, 780);
         }
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
-    reveals.forEach(function(el){ io.observe(el); });
+    reveals.forEach(function(el){ revealObserver.observe(el); });
+  }
+  /* 페이지 전환으로 새로 열린 섹션의 .reveal 요소는 즉시 보이도록 활성화한다. */
+  function revealVisibleNow(){
+    $$('.reveal').forEach(function(el){
+      if (el.closest('[hidden]')) return;
+      el.classList.add('in');
+      if (revealObserver) revealObserver.unobserve(el);
+    });
   }
 
   /* ── 하단 플로팅 바 (스크롤했을 때만 나타남) ── */
@@ -2888,24 +2950,66 @@ h2.title{
     focusable.forEach(function(el){ el.tabIndex = show ? 0 : -1; });
   }
 
-  /* ── 메뉴 활성 표시 (스크롤 스파이) ── */
-  var navSections = ['home', 'cost', 'general', 'basic', 'faq', 'steps'];
-  var headerEl = $('.site-header');
+  /* ── 메뉴별 독립 페이지 (해시 기반: #home · #cost · #general · #basic · #faq · #steps) ── */
+  var PAGES = ['home', 'cost', 'general', 'basic', 'faq', 'steps'];
   var navLinks = $$('[data-nav]');
-  function updateNav(){
-    var y = window.scrollY + headerEl.offsetHeight + 60;
-    var active = 'home';
-    navSections.forEach(function(id){
+  var currentPage = 'home';
+
+  function pageFromHash(){
+    var h = (window.location.hash || '').replace(/^#/, '');
+    return PAGES.indexOf(h) !== -1 ? h : 'home';
+  }
+  /* 첫 화면 영상은 모션 줄이기 설정에서도 멈추지 않고 항상 재생한다. */
+  function playHeroVideo(){
+    var hv = $('.hero-video');
+    if (!hv) return;
+    hv.muted = true;
+    hv.defaultMuted = true;
+    try {
+      var pr = hv.play();
+      if (pr && pr.catch) pr.catch(function(){});
+    } catch(err){}
+  }
+  function scrollTopInstant(){
+    var de = document.documentElement;
+    var prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    de.style.scrollBehavior = prev;
+  }
+  function showPage(page, opts){
+    if (PAGES.indexOf(page) === -1) page = 'home';
+    currentPage = page;
+    PAGES.forEach(function(id){
       var sec = document.getElementById(id);
-      if (sec && sec.offsetTop <= y) active = id;
+      if (sec) sec.hidden = id !== page;
     });
-    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) active = 'steps';
+    $$('.home-extra').forEach(function(el){ el.hidden = page !== 'home'; });
+    document.body.setAttribute('data-page', page);
     navLinks.forEach(function(a){
-      a.classList.toggle('active', a.getAttribute('data-nav') === active);
-      if (a.getAttribute('data-nav') === active) a.setAttribute('aria-current', 'true');
+      var on = a.getAttribute('data-nav') === page;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    revealVisibleNow();
+    if (page === 'home') playHeroVideo();
+    opts = opts || {};
+    if (opts.scroll !== false) scrollTopInstant();
+    lastShown = null;
+    updateFloatBar();
   }
+
+  window.addEventListener('hashchange', function(){ showPage(pageFromHash()); });
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var target = (a.getAttribute('href') || '').slice(1);
+    if (PAGES.indexOf(target) === -1) return;
+    e.preventDefault();
+    if (window.location.hash === '#' + target) showPage(target);
+    else window.location.hash = target;
+  });
 
   var ticking = false;
   function onScroll(){
@@ -2913,32 +3017,34 @@ h2.title{
     ticking = true;
     window.requestAnimationFrame(function(){
       updateFloatBar();
-      updateNav();
       ticking = false;
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  updateFloatBar();
-  updateNav();
+  showPage(pageFromHash(), { scroll: true });
   updateFloatBar();
 
-  /* 2026-12-29 첫 화면 배경 영상 — 모션 줄이기 설정이면 영상 대신 포스터(은하수 밤하늘)만 보여 준다 */
+  /* 2026-12-29 첫 화면 배경 영상 — 삼성 브라우저 등에서도 자동 재생되도록
+     muted를 명시하고 로드·복귀·첫 터치마다 조용히 play()를 다시 시도한다.
+     prefers-reduced-motion 설정으로 영상을 강제 pause하지 않는다. */
   var heroVideo = $('.hero-video');
   if (heroVideo){
-    var rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var syncHeroVideo = function(){
-      if (rmQuery.matches){
-        heroVideo.removeAttribute('autoplay');
-        heroVideo.pause();
-      } else {
-        var pr = heroVideo.play();
-        if (pr && pr.catch) pr.catch(function(){});
-      }
-    };
-    syncHeroVideo();
-    if (rmQuery.addEventListener) rmQuery.addEventListener('change', syncHeroVideo);
-    else if (rmQuery.addListener) rmQuery.addListener(syncHeroVideo);
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    heroVideo.setAttribute('muted', '');
+    playHeroVideo();
+    heroVideo.addEventListener('loadeddata', playHeroVideo);
+    heroVideo.addEventListener('canplay', playHeroVideo);
+    window.addEventListener('load', playHeroVideo);
+    window.addEventListener('pageshow', playHeroVideo);
+    window.addEventListener('focus', playHeroVideo);
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden) playHeroVideo();
+    });
+    ['touchstart', 'click', 'pointerdown'].forEach(function(evt){
+      document.addEventListener(evt, playHeroVideo, { once: true, passive: true });
+    });
   }
 
   /* 모달이 열리고 닫힐 때 플로팅 바 상태 갱신 */
