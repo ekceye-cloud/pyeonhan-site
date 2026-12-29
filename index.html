@@ -2956,7 +2956,8 @@ h2.title{
   var currentPage = 'home';
 
   function pageFromHash(){
-    var h = (window.location.hash || '').replace(/^#/, '');
+    var h = '';
+    try { h = (window.location.hash || '').replace(/^#/, ''); } catch(err){}
     return PAGES.indexOf(h) !== -1 ? h : 'home';
   }
   /* 첫 화면 영상은 모션 줄이기 설정에서도 멈추지 않고 항상 재생한다. */
@@ -3011,8 +3012,12 @@ h2.title{
     var target = (a.getAttribute('href') || '').slice(1);
     if (PAGES.indexOf(target) === -1) return;
     e.preventDefault();
-    if (window.location.hash === '#' + target) showPage(target);
-    else window.location.hash = target;
+    /* 미니앱처럼 location 접근이 제한된 화면에서도 먼저 페이지를 바로 전환하고,
+       가능한 환경에서는 해시를 맞춰 뒤로/앞으로 가기와 주소 공유를 지원한다. */
+    showPage(target);
+    try {
+      if (window.location.hash !== '#' + target) window.location.hash = target;
+    } catch(err){}
   });
 
   var ticking = false;
