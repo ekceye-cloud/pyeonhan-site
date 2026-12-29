@@ -2971,11 +2971,15 @@ h2.title{
     } catch(err){}
   }
   function scrollTopInstant(){
-    var de = document.documentElement;
-    var prev = de.style.scrollBehavior;
-    de.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    de.style.scrollBehavior = prev;
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch(err){
+      var de = document.documentElement;
+      var prev = de.style.scrollBehavior;
+      de.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      de.style.scrollBehavior = prev;
+    }
   }
   function showPage(page, opts){
     if (PAGES.indexOf(page) === -1) page = 'home';
